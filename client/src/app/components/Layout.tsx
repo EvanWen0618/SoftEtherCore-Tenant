@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Server, Network, GitMerge, LogOut } from 'lucide-react';
+import { LayoutDashboard, Server, Network, GitMerge, Building2, ShieldCheck, FileText, LogOut } from 'lucide-react';
 import api, { clearAuth } from '../services/api';
 
 export default function Layout() {
@@ -25,7 +25,10 @@ export default function Layout() {
     { to: '/', icon: LayoutDashboard, label: '仪表盘' },
     { to: '/servers', icon: Server, label: '服务端' },
     { to: '/hubs', icon: Network, label: 'Hub' },
-    { to: '/cascades', icon: GitMerge, label: '级联' }
+    { to: '/cascades', icon: GitMerge, label: '级联' },
+    { to: '/organizations', icon: Building2, label: '组织架构' },
+    { to: '/roles', icon: ShieldCheck, label: '角色权限' },
+    { to: '/audit', icon: FileText, label: '审计日志' }
   ];
 
   return (

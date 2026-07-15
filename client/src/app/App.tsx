@@ -4,6 +4,9 @@ import Dashboard from './pages/Dashboard';
 import Servers from './pages/Servers';
 import Hubs from './pages/Hubs';
 import Cascades from './pages/Cascades';
+import Organizations from './pages/Organizations';
+import Roles from './pages/Roles';
+import AuditLogs from './pages/AuditLogs';
 import Layout from './components/Layout';
 import { getAuth } from './services/api';
 
@@ -29,6 +32,9 @@ function App() {
           <Route path="servers" element={<Servers />} />
           <Route path="hubs" element={<Hubs />} />
           <Route path="cascades" element={<Cascades />} />
+          <Route path="organizations" element={<Organizations />} />
+          <Route path="roles" element={<Roles />} />
+          <Route path="audit" element={<AuditLogs />} />
         </Route>
       </Routes>
     </BrowserRouter>

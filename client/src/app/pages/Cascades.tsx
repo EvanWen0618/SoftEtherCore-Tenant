@@ -24,6 +24,8 @@ export default function Cascades() {
 
   useEffect(() => {
     fetchCascades();
+    const interval = setInterval(fetchCascades, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   // 按 Hub 分组

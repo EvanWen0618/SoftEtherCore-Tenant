@@ -92,9 +92,31 @@ cd client && npm run dev
 - 一键启用 / 停用级联
 - 后端通过 Agent 远程调用 SoftEther RPC 执行实际切换
 
-当前 Agent 为演示模式，未调用真实 `vpncmd`，可在生产环境中替换为真实命令。
+当前 Agent 支持两种运行模式：
 
-## 目录结构
+- `AGENT_MODE=demo`：模拟执行，不调用真实 vpncmd，适合开发测试。
+- `AGENT_MODE=real`：调用本地 SoftEther `vpncmd` 执行 `CascadeOnline` / `CascadeOffline`。
+
+切换为真实模式前，请配置环境变量：
+
+```bash
+AGENT_MODE=real
+VPNRPC_PATH=/usr/local/vpnserver/vpncmd
+VPN_SERVER_HOST=localhost
+VPN_ADMIN_PASSWORD=your-admin-password
+VPN_HUB_PASSWORD=your-hub-password       # 如 Hub 单独设置了管理员密码
+```
+
+## 后续规划
+
+- [x] 接入真实 SoftEther `vpncmd` / `vpnrpc`（已完成基础适配层）
+- [x] 状态自动轮询与告警（前端已支持自动刷新）
+- [x] 组织架构管理页面（已完成）
+- [x] 角色与权限管理页面（已完成）
+- [x] 审计日志筛选与导出（已完成）
+- [ ] 批量级联切换任务中心
+- [ ] 状态自动告警（钉钉 / 邮件 / Webhook）
+- [ ] PostgreSQL 支持
 
 ```
 softops-tenant/
@@ -132,7 +154,11 @@ softops-tenant/
 |------|--------|------|
 | `PORT` | 4001 | Agent 端口 |
 | `AGENT_TOKEN` | dev-agent-token | 鉴权 Token，需与后端一致 |
-| `SERVER_NAME` | vpn-server-1 | 服务器标识 |
+| `AGENT_MODE` | demo | `demo` 或 `real`，是否调用真实 vpncmd |
+| `VPNRPC_PATH` | /usr/local/vpnserver/vpncmd | vpncmd 可执行文件路径 |
+| `VPN_SERVER_HOST` | localhost | SoftEther Server 地址 |
+| `VPN_ADMIN_PASSWORD` | （空） | Server 管理员密码 |
+| `VPN_HUB_PASSWORD` | （空） | Hub 管理员密码（可选） |
 
 ## 部署建议
 
@@ -144,16 +170,6 @@ softops-tenant/
    - 使用 HTTPS
    - 服务端管理密码加密存储
    - 定期备份 SQLite 数据库
-
-## 后续规划
-
-- [ ] 接入真实 SoftEther `vpncmd` / `vpnrpc`
-- [ ] 批量级联切换任务中心
-- [ ] 状态自动轮询与告警
-- [ ] 组织架构管理页面
-- [ ] 角色与权限管理页面
-- [ ] 审计日志筛选与导出
-- [ ] PostgreSQL 支持
 
 ## License
 
