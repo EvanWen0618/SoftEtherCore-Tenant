@@ -36,17 +36,17 @@ app.get('/status', agentAuth, (req, res) => {
 
 // 级联切换
 app.post('/rpc/cascade/toggle', agentAuth, async (req, res) => {
-  const { hubName, cascadeName, action } = req.body;
+  const { hubName, cascadeName, action, countryCode } = req.body;
   if (!hubName || !cascadeName || !['enable', 'disable'].includes(action)) {
     return res.status(400).json({ error: 'Invalid parameters' });
   }
 
   // 演示模式：不调用真实 vpncmd，直接返回成功
   // 生产环境可替换为：
-  // const command = `${VPNRPC_PATH} localhost /SERVER /CMD:Cascade${action === 'enable' ? 'Create' : 'Delete'} ${hubName} /CASCADE:${cascadeName}`;
-  console.log(`[Agent] ${action} cascade ${cascadeName} on hub ${hubName}`);
+  // const command = `${VPNRPC_PATH} localhost /SERVER /HUB:${hubName} /CMD:Cascade${action === 'enable' ? 'Create' : 'Delete'} ${cascadeName}`;
+  console.log(`[Agent] ${action} cascade ${cascadeName} (${countryCode}) on hub ${hubName}`);
 
-  res.json({ success: true, action, hubName, cascadeName });
+  res.json({ success: true, action, hubName, cascadeName, countryCode });
 });
 
 // 获取 Hub 列表（模拟）

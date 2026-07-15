@@ -149,12 +149,14 @@ CREATE TABLE IF NOT EXISTS vpn_hubs (
   UNIQUE(server_id, name)
 );
 
--- 级联连接
+-- 级联连接（每个级联对应一个国家线路）
 CREATE TABLE IF NOT EXISTS cascades (
   id TEXT PRIMARY KEY,
   tenant_id TEXT NOT NULL,
   hub_id TEXT NOT NULL,
   name TEXT NOT NULL,
+  country_code TEXT,
+  country_name TEXT,
   server_name TEXT,
   enabled INTEGER DEFAULT 0,
   online INTEGER DEFAULT 0,
@@ -163,7 +165,8 @@ CREATE TABLE IF NOT EXISTS cascades (
   created_at INTEGER DEFAULT (unixepoch()),
   updated_at INTEGER DEFAULT (unixepoch()),
   FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE,
-  FOREIGN KEY (hub_id) REFERENCES vpn_hubs(id) ON DELETE CASCADE
+  FOREIGN KEY (hub_id) REFERENCES vpn_hubs(id) ON DELETE CASCADE,
+  UNIQUE(hub_id, country_code)
 );
 
 -- 审计日志

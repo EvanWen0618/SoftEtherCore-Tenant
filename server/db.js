@@ -88,20 +88,29 @@ export function seedDatabase() {
     VALUES (?, ?, ?, ?, ?, ?)
   `);
   const cascadeStmt = db.prepare(`
-    INSERT OR IGNORE INTO cascades (id, tenant_id, hub_id, name, server_name, enabled, online, status)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT OR IGNORE INTO cascades (id, tenant_id, hub_id, name, country_code, country_name, server_name, enabled, online, status)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   serverStmt.run('srv_skyworth_1', 'tenant_skyworth', '创维深圳 VPN', '10.0.1.10', 443, 'http://localhost:4001', 'unknown');
   serverStmt.run('srv_skyworth_2', 'tenant_skyworth', '创维北京 VPN', '10.0.2.10', 443, 'http://localhost:4001', 'unknown');
   hubStmt.run('hub_skyworth_sz', 'tenant_skyworth', 'srv_skyworth_1', 'Skyworth-SZ', 1, 'online');
   hubStmt.run('hub_skyworth_bj', 'tenant_skyworth', 'srv_skyworth_2', 'Skyworth-BJ', 1, 'online');
-  cascadeStmt.run('cascade_skyworth_sz_main', 'tenant_skyworth', 'hub_skyworth_sz', 'Main-Cascade', '总部级联', 1, 1, 'online');
-  cascadeStmt.run('cascade_skyworth_bj_backup', 'tenant_skyworth', 'hub_skyworth_bj', 'Backup-Cascade', '灾备级联', 0, 0, 'disabled');
+  // 创维深圳 Hub：3 个国家线路，默认中国在线
+  cascadeStmt.run('cascade_skyworth_sz_cn', 'tenant_skyworth', 'hub_skyworth_sz', 'CN-Line', 'CN', '中国', '中国区级联', 1, 1, 'online');
+  cascadeStmt.run('cascade_skyworth_sz_hk', 'tenant_skyworth', 'hub_skyworth_sz', 'HK-Line', 'HK', '香港', '香港区级联', 0, 0, 'offline');
+  cascadeStmt.run('cascade_skyworth_sz_sg', 'tenant_skyworth', 'hub_skyworth_sz', 'SG-Line', 'SG', '新加坡', '新加坡区级联', 0, 0, 'offline');
+
+  // 创维北京 Hub：2 个国家线路，默认日本在线
+  cascadeStmt.run('cascade_skyworth_bj_jp', 'tenant_skyworth', 'hub_skyworth_bj', 'JP-Line', 'JP', '日本', '日本区级联', 1, 1, 'online');
+  cascadeStmt.run('cascade_skyworth_bj_us', 'tenant_skyworth', 'hub_skyworth_bj', 'US-Line', 'US', '美国', '美国区级联', 0, 0, 'offline');
 
   serverStmt.run('srv_haier_1', 'tenant_haier', '海尔青岛 VPN', '10.1.1.10', 443, 'http://localhost:4001', 'unknown');
   hubStmt.run('hub_haier_qd', 'tenant_haier', 'srv_haier_1', 'Haier-QD', 1, 'online');
-  cascadeStmt.run('cascade_haier_qd', 'tenant_haier', 'hub_haier_qd', 'QD-Cascade', '青岛级联', 1, 1, 'online');
+  // 海尔青岛 Hub：默认德国在线
+  cascadeStmt.run('cascade_haier_qd_de', 'tenant_haier', 'hub_haier_qd', 'DE-Line', 'DE', '德国', '德国区级联', 1, 1, 'online');
+  cascadeStmt.run('cascade_haier_qd_uk', 'tenant_haier', 'hub_haier_qd', 'UK-Line', 'UK', '英国', '英国区级联', 0, 0, 'offline');
+  cascadeStmt.run('cascade_haier_qd_fr', 'tenant_haier', 'hub_haier_qd', 'FR-Line', 'FR', '法国', '法国区级联', 0, 0, 'offline');
 
   // 示例：给创维租户默认运维角色授权级联切换权限
   const aclStmt = db.prepare(`
