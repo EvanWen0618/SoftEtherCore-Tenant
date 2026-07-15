@@ -1,0 +1,18 @@
+{
+  "name": "softops-tenant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SoftEther VPN 多租户集中运维平台",
+  "scripts": {
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "cd server && npm run dev",
+    "client:dev": "cd client && npm run dev",
+    "agent:dev": "cd agent && npm run dev",
+    "build": "cd client && npm run build",
+    "setup": "cd server && npm run setup"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
