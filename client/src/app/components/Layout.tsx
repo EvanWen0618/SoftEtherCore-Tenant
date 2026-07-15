@@ -8,7 +8,12 @@ export default function Layout() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.get('/auth/me').then((res) => setUser(res.data));
+    api.get('/auth/me')
+      .then((res) => setUser(res.data))
+      .catch(() => {
+        clearAuth();
+        navigate('/login');
+      });
   }, []);
 
   const logout = () => {

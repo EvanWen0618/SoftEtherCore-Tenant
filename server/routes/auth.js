@@ -1,7 +1,8 @@
 import express from 'express';
 import { db } from '../db.js';
 import { comparePassword } from '../utils/crypto.js';
-import { generateToken } from '../middleware/auth.js';
+import { generateToken, authMiddleware } from '../middleware/auth.js';
+import { tenantMiddleware } from '../middleware/tenant.js';
 import { createAuditLog } from '../services/audit.js';
 import { hasPermission } from '../services/permission.js';
 
@@ -70,7 +71,7 @@ router.post('/login', async (req, res) => {
   });
 });
 
-router.get('/me', async (req, res) => {
+router.get('/me', authMiddleware, tenantMiddleware, async (req, res) => {
   if (!req.user) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
